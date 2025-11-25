@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinytew Browser</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/stars.css">
+</head>
+<body>
+    <!-- Фон со звёздами -->
+    <div id="stars-container"></div>
+    
+    <!-- Главный контейнер -->
+    <div class="browser-container">
+        <!-- Верхняя панель -->
+        <div class="titlebar">
+            <div class="titlebar-drag-region">
+                <div class="window-title">Infinytew Browser</div>
+            </div>
+            <div class="window-controls">
+                <button class="window-btn minimize" id="minimize-btn">
+                    <svg width="12" height="12" viewBox="0 0 12 12">
+                        <rect x="0" y="5" width="12" height="1" fill="currentColor"/>
+                    </svg>
+                </button>
+                <button class="window-btn maximize" id="maximize-btn">
+                    <svg width="12" height="12" viewBox="0 0 12 12">
+                        <rect x="1" y="1" width="10" height="10" stroke="currentColor" stroke-width="1" fill="none"/>
+                    </svg>
+                </button>
+                <button class="window-btn close" id="close-btn">
+                    <svg width="12" height="12" viewBox="0 0 12 12">
+                        <path d="M1 1 L11 11 M11 1 L1 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Панель вкладок -->
+        <div class="tabs-container">
+            <div class="tabs-wrapper" id="tabs-wrapper">
+                <!-- Вкладки будут добавляться динамически -->
+            </div>
+            <button class="new-tab-btn" id="new-tab-btn" title="Новая вкладка">
+                <svg width="16" height="16" viewBox="0 0 16 16">
+                    <path d="M8 3 L8 13 M3 8 L13 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Панель навигации -->
+        <div class="navbar">
+            <div class="nav-buttons">
+                <button class="nav-btn" id="back-btn" title="Назад">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <button class="nav-btn" id="forward-btn" title="Вперёд">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+                <button class="nav-btn" id="reload-btn" title="Обновить">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23 4 23 10 17 10"></polyline>
+                        <polyline points="1 20 1 14 7 14"></polyline>
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="address-bar-container">
+                <div class="address-bar-wrapper">
+                    <svg class="address-bar-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="M21 21l-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" class="address-bar" id="address-bar" placeholder="Поиск или введите адрес..." autocomplete="off">
+                    <button class="address-bar-btn" id="security-indicator" title="Безопасность">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <button class="nav-btn" id="menu-btn" title="Меню">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="1"></circle>
+                        <circle cx="12" cy="5" r="1"></circle>
+                        <circle cx="12" cy="19" r="1"></circle>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Контейнер для WebView -->
+        <div class="content-area" id="content-area">
+            <!-- WebView будет добавляться динамически -->
+        </div>
+
+        <!-- Стартовая страница -->
+        <div class="start-page" id="start-page">
+            <!-- Эффект матрицы -->
+            <canvas id="matrix-canvas" class="matrix-canvas"></canvas>
+            
+            <!-- Анимированная черная дыра -->
+            <div class="black-hole" id="black-hole"></div>
+            
+            <!-- 3D Маска Анонимуса -->
+            <div class="anonymous-mask">
+                <div class="mask-3d">
+                    <div class="mask-face">
+                        <div class="mask-eyes">
+                            <div class="eye left"></div>
+                            <div class="eye right"></div>
+                        </div>
+                        <div class="mask-mouth"></div>
+                    </div>
+                </div>
+                <div class="anonymous-quote">
+                    "Анонимность — это не скрытие,<br>это право быть самим собой"
+                </div>
+            </div>
+            
+            <div class="start-page-content">
+                <!-- Центрированный блок поиска -->
+                <div class="center-section">
+                    <div class="logo-container">
+                        <div class="logo">∞</div>
+                        <h1 class="logo-text">Infinytew</h1>
+                    </div>
+                    <div class="browser-version">v1 aak browser</div>
+                    
+                    <div class="search-box">
+                        <input type="text" class="search-input" id="start-search" placeholder="Поиск в интернете через DuckDuckGo...">
+                        <button class="search-btn" id="start-search-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="M21 21l-4.35-4.35"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <!-- URL строка -->
+                    <div class="url-box">
+                        <svg class="url-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                        </svg>
+                        <input type="text" class="url-input" id="url-input" placeholder="Введите URL адрес...">
+                    </div>
+                </div>
+                
+                <!-- Секция Сессий -->
+                <div class="sessions-section">
+                    <div class="sessions-header">
+                        <button class="create-session-btn" id="create-session-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            НОВАЯ СЕССИЯ
+                        </button>
+                        <div class="sessions-filters">
+                            <label class="filter-checkbox">
+                                <input type="checkbox">
+                                <span>Запущенные всеми</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox">
+                                <span>Закрепленные</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Заголовки колонок -->
+                    <div class="sessions-table-header">
+                        <div class="col-checkbox"></div>
+                        <div class="col-name">Имя</div>
+                        <div class="col-created">Создано</div>
+                        <div class="col-used">Использовано</div>
+                        <div class="col-modified">Изменено</div>
+                        <div class="col-status">Статус</div>
+                        <div class="col-proxy">Прокси</div>
+                        <div class="col-actions">Действия</div>
+                    </div>
+                    
+                    <div class="sessions-list" id="sessions-list">
+                        <!-- Сессии будут добавляться динамически -->
+                    </div>
+                </div>
+                
+                <!-- Индикаторы защиты -->
+                <div class="security-indicators">
+                    <div class="security-item">
+                        <div class="security-icon">🛡️</div>
+                        <span>DDoS Protection</span>
+                        <div class="security-status active"></div>
+                    </div>
+                    <div class="security-item">
+                        <div class="security-icon">🔐</div>
+                        <span>End-to-End Encryption</span>
+                        <div class="security-status active"></div>
+                    </div>
+                    <div class="security-item">
+                        <div class="security-icon">🔒</div>
+                        <span>Firewall Active</span>
+                        <div class="security-status active"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/stars.js"></script>
+    <script src="js/matrix.js"></script>
+    <script src="js/blackhole.js"></script>
+    <script src="js/security.js"></script>
+    <script src="js/sessions.js"></script>
+    <script src="js/browser.js"></script>
+</body>
+</html>
+
